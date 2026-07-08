@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vasu Dev — Curriculum Vitae</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --board: #1c2b25;
+    --board-soft: #223a30;
+    --board-line: rgba(244,241,232,0.12);
+    --chalk: #f2efe4;
+    --chalk-dim: #cdd3c6;
+    --chalk-yellow: #e7c468;
+    --card: #fbf8f1;
+    --card-edge: #e8e2d0;
+    --ink: #241f18;
+    --ink-soft: #5c5648;
+    --rule: #d9d2bb;
+    --maroon: #7a3030;
+    --teal: #24484f;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--board);
+    color:var(--ink);
+    font-family:'Source Serif 4', serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .mono{font-family:'IBM Plex Mono', monospace; letter-spacing:0.02em;}
+  .chalk-font{font-family:'Kalam', cursive;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:6vh 6vw;
+    position:relative;
+    background:
+      radial-gradient(ellipse at 20% 15%, rgba(255,255,255,0.035), transparent 45%),
+      radial-gradient(ellipse at 80% 85%, rgba(255,255,255,0.03), transparent 50%),
+      var(--board);
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(244,241,232,0.025) 40px);
+    pointer-events:none;
+  }
+  .running-head{
+    position:absolute;
+    top:28px; left:0; right:0;
+    display:flex; justify-content:space-between;
+    padding:0 6vw;
+    font-size:0.72rem;
+    color:var(--chalk-dim);
+    text-transform:uppercase;
+    letter-spacing:0.14em;
+  }
+  .badge{
+    width:96px; height:96px;
+    border:1.5px dashed var(--chalk-yellow);
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    color:var(--chalk-yellow);
+    font-size:1.6rem;
+    margin-bottom:22px;
+    transform:rotate(-8deg);
+    opacity:0.9;
+  }
+  .hero h1{
+    font-family:'Kalam', cursive;
+    font-weight:700;
+    font-size:clamp(2.6rem, 8vw, 5.2rem);
+    color:var(--chalk);
+    margin:0 0 6px 0;
+    line-height:1;
+  }
+  .underline-svg{ width:min(420px, 70vw); height:24px; margin-bottom:18px;}
+  .underline-svg path{
+    fill:none;
+    stroke:var(--chalk-yellow);
+    stroke-width:4;
+    stroke-linecap:round;
+    stroke-dasharray:420;
+    stroke-dashoffset:420;
+    animation:draw 1.4s ease forwards 0.4s;
+  }
+  @keyframes draw{ to{ stroke-dashoffset:0; } }
+  .hero .role{
+    color:var(--chalk-dim);
+    font-size:clamp(0.85rem, 1.6vw, 1.05rem);
+    letter-spacing:0.08em;
+    margin-bottom:20px;
+  }
+  .contact-row{
+    display:flex; flex-wrap:wrap; gap:14px 28px;
+    justify-content:center;
+    color:var(--chalk-dim);
+    font-size:0.82rem;
+  }
+  .contact-row span{opacity:0.9;}
+  .scroll-cue{
+    position:absolute; bottom:34px; left:50%; transform:translateX(-50%);
+    color:var(--chalk-dim); font-size:0.7rem; letter-spacing:0.16em; text-transform:uppercase;
+    display:flex; flex-direction:column; align-items:center; gap:6px;
+    opacity:0.75;
+  }
+  .scroll-cue .arrow{
+    width:1px; height:26px; background:var(--chalk-dim);
+    position:relative;
+    animation:bob 1.8s ease-in-out infinite;
+  }
+  @keyframes bob{ 0%,100%{transform:translateY(0);} 50%{transform:translateY(6px);} }
+
+  /* ---------- MAIN ---------- */
+  main{
+    max-width:760px;
+    margin:0 auto;
+    padding:8vh 6vw 12vh;
+    position:relative;
+  }
+  .section{ margin-bottom:64px; }
+  .section-label{
+    font-family:'Kalam', cursive;
+    color:var(--chalk-yellow);
+    font-size:1.4rem;
+    margin-bottom:14px;
+    padding-left:6vw;
+  }
+  .section-label .sub{
+    display:block;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.65rem;
+    color:var(--chalk-dim);
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    margin-top:2px;
+  }
+  .card{
+    background:var(--card);
+    border:1px solid var(--card-edge);
+    border-radius:2px;
+    padding:32px 34px;
+    box-shadow:0 18px 34px -18px rgba(0,0,0,0.55);
+    opacity:0; transform:translateY(18px);
+    transition:opacity 0.7s ease, transform 0.7s ease;
+  }
+  .card.visible{ opacity:1; transform:translateY(0); }
+
+  .abstract p{
+    font-size:1.05rem;
+    line-height:1.75;
+    color:var(--ink);
+    margin:0;
+  }
+  .abstract p::first-letter{
+    font-family:'Kalam', cursive;
+    font-size:2.6rem;
+    color:var(--maroon);
+    float:left;
+    line-height:0.8;
+    padding-right:6px;
+    padding-top:4px;
+  }
+
+  .entry{ margin-bottom:26px; }
+  .entry:last-child{ margin-bottom:0; }
+  .entry-head{
+    display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:6px 16px;
+    border-bottom:1px solid var(--rule);
+    padding-bottom:8px; margin-bottom:10px;
+  }
+  .entry-title{ font-weight:700; font-size:1.05rem; }
+  .entry-org{ color:var(--teal); font-size:0.92rem; font-style:italic; }
+  .entry-date{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem;
+    color:var(--ink-soft);
+    white-space:nowrap;
+  }
+  .entry ul{ margin:0; padding-left:20px; }
+  .entry li{ margin-bottom:7px; font-size:0.95rem; line-height:1.55; color:var(--ink); }
+  .entry li::marker{ color:var(--maroon); }
+
+  .two-col{ display:grid; grid-template-columns:1fr 1fr; gap:28px; }
+  @media (max-width:640px){ .two-col{ grid-template-columns:1fr; } }
+
+  .ref-list{ list-style:none; margin:0; padding:0; counter-reset:refs; }
+  .ref-list li{
+    counter-increment:refs;
+    display:flex; gap:12px;
+    padding:14px 0;
+    border-bottom:1px dashed var(--rule);
+    font-size:0.93rem; line-height:1.55;
+  }
+  .ref-list li:last-child{ border-bottom:none; }
+  .ref-list li::before{
+    content:"[" counter(refs) "]";
+    font-family:'IBM Plex Mono', monospace;
+    color:var(--maroon);
+    flex-shrink:0;
+    font-size:0.85rem;
+    padding-top:1px;
+  }
+  .ref-list .ref-title{ font-weight:600; display:block; }
+  .ref-list .ref-meta{ color:var(--ink-soft); font-size:0.82rem; }
+
+  .chips{ display:flex; flex-wrap:wrap; gap:10px; }
+  .chip{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.76rem;
+    padding:6px 12px;
+    border:1px solid var(--rule);
+    border-radius:20px;
+    color:var(--teal);
+    background:rgba(36,72,79,0.05);
+  }
+  .skills-group h4{
+    margin:0 0 10px 0;
+    font-size:0.72rem;
+    text-transform:uppercase;
+    letter-spacing:0.12em;
+    color:var(--ink-soft);
+    font-family:'IBM Plex Mono', monospace;
+    font-weight:500;
+  }
+  .skills-group{ margin-bottom:20px; }
+  .skills-group:last-child{ margin-bottom:0; }
+
+  .achieve-list{ list-style:none; margin:0; padding:0; }
+  .achieve-list li{
+    display:flex; gap:10px; align-items:flex-start;
+    font-size:0.96rem; line-height:1.55; margin-bottom:10px;
+    color:var(--ink);
+  }
+  .achieve-list li:last-child{ margin-bottom:0; }
+  .achieve-list .dagger{ color:var(--maroon); font-family:'Kalam', cursive; font-size:1.1rem; }
+
+  footer{
+    text-align:center;
+    padding:8vh 6vw 10vh;
+    color:var(--chalk-dim);
+    background:var(--board-soft);
+    border-top:1px solid var(--board-line);
+  }
+  footer .name{
+    font-family:'Kalam', cursive;
+    color:var(--chalk);
+    font-size:1.6rem;
+    margin-bottom:10px;
+  }
+  footer a{ color:var(--chalk-yellow); text-decoration:none; }
+  footer a:hover{ text-decoration:underline; }
+  footer .foot-meta{ font-size:0.72rem; margin-top:20px; opacity:0.55; font-family:'IBM Plex Mono', monospace; }
+
+  a:focus-visible, .chip:focus-visible{ outline:2px solid var(--chalk-yellow); outline-offset:2px; }
+
+  @media (prefers-reduced-motion: reduce){
+    .card{ transition:none; opacity:1; transform:none; }
+    .underline-svg path{ animation:none; stroke-dashoffset:0; }
+    .scroll-cue .arrow{ animation:none; }
+  }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="running-head mono">
+    <span>Curriculum Vitae</span>
+    <span>Vol. I · 2026</span>
+  </div>
+
+  <div class="badge chalk-font">VD</div>
+
+  <h1>Vasu Dev</h1>
+  <svg class="underline-svg" viewBox="0 0 420 24"><path d="M6 14 C 90 22, 180 4, 260 14 S 380 22, 414 10"/></svg>
+
+  <div class="role mono">ASSISTANT&nbsp;PROFESSOR&nbsp;·&nbsp;COMPUTER&nbsp;SCIENCE&nbsp;&&nbsp;ENGINEERING&nbsp;·&nbsp;PH.D.&nbsp;CANDIDATE</div>
+
+  <div class="contact-row mono">
+    <span>vdsingla01@gmail.com</span>
+    <span>7015554325</span>
+    <span>Jhajjar, Haryana</span>
+  </div>
+
+  <div class="scroll-cue"><span>scroll</span><span class="arrow"></span></div>
+</section>
+
+<main>
+
+  <div class="section">
+    <div class="section-label">Abstract<span class="sub">Profile</span></div>
+    <div class="card abstract">
+      <p>Experienced and goal-oriented Assistant Professor in Computer Science & Engineering, currently pursuing a Ph.D., with a strong record of teaching B.Tech students in Python, Java, and core CS subjects. Skilled in coordinating academic events, delivering expert talks, and guiding student projects in AI and IoT. Proven ability in curriculum development, student mentoring, and research publication — seeking to advance in a progressive institution through innovative teaching, academic leadership, and impactful research.</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">1. Professional Experience</div>
+    <div class="card">
+
+      <div class="entry">
+        <div class="entry-head">
+          <div>
+            <div class="entry-title">Assistant Professor</div>
+            <div class="entry-org">Chandigarh Engineering College – CGC, Landran (Mohali)</div>
+          </div>
+          <div class="entry-date">07/2025 – 12/2025</div>
+        </div>
+        <ul>
+          <li>Taught Python and Java to B.Tech 3rd-year and final-year students, alongside associated programming labs.</li>
+          <li>Served as Class Coordinator (CC), overseeing academic schedules, student mentoring, and faculty coordination.</li>
+          <li>Python Course Coordinator — designed curriculum and delivered hands-on programming sessions.</li>
+          <li>Event Coordinator for Engineers' Day 2025 and ICCS 2025, leading end-to-end planning, speaker coordination, and execution.</li>
+          <li>Delivered expert talks including "Integrating AI with Mechanics" and AI in Engineering.</li>
+          <li>Guided undergraduate projects in AI and IoT, promoting research and publication efforts.</li>
+          <li>Presented "SWeAT: Bridging Reproducibility, Explainability, and Scalability in Software-Based Remote Attestation" at the 6th International Conference on Innovations in Communication, Computing and Sciences (ICCS 2025), CGC Landran.</li>
+          <li>Acted as a Paper Reviewer for ICCS 2025, evaluating 30+ submissions across computational and interdisciplinary research areas.</li>
+          <li>Filed a patent for <em>SkyHalo</em> — an AI-driven smart air umbrella integrating energy-efficient airflow control, environmental sensing, IoT connectivity, and multi-functional protection against rain, UV rays, and pollution.</li>
+          <li>Organized technical workshops, industrial visits, and alumni interaction sessions; contributed to student counseling and departmental outreach.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <div>
+            <div class="entry-title">Examiner (External Evaluator)</div>
+            <div class="entry-org">Government Polytechnic, Sirsa</div>
+          </div>
+          <div class="entry-date">12/2025 – 01/2026</div>
+        </div>
+        <ul>
+          <li>Evaluated student answer scripts for diploma-level Cloud Computing, IoT, Python, and Computer Networking.</li>
+          <li>Maintained academic integrity and adhered to institutional marking policies.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">2. Education</div>
+    <div class="card">
+      <div class="entry">
+        <div class="entry-head">
+          <div>
+            <div class="entry-title">Ph.D., Computer Science & Engineering</div>
+            <div class="entry-org">Om Sterling Global University (OSGU), Hisar</div>
+          </div>
+          <div class="entry-date">10/2025 – Present</div>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="entry-head">
+          <div>
+            <div class="entry-title">M.Tech, Computer Science & Engineering</div>
+            <div class="entry-org">JCDM College of Engineering, Sirsa</div>
+          </div>
+          <div class="entry-date">07/2023 – 07/2025 · CGPA 9.07</div>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="entry-head">
+          <div>
+            <div class="entry-title">B.Tech, Computer Science & Engineering</div>
+            <div class="entry-org">Guru Jambheshwar University of Science and Technology, Hisar</div>
+          </div>
+          <div class="entry-date">2018 – 2022 · CGPA 7.7</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">3. Projects</div>
+    <div class="card">
+      <div class="entry">
+        <div class="entry-head">
+          <div>
+            <div class="entry-title">Corona-Aid: Analyzing Chest X-Ray to Detect COVID-19 Status</div>
+            <div class="entry-org">Major Project, B.Tech</div>
+          </div>
+          <div class="entry-date">03/2022 – 06/2022</div>
+        </div>
+        <ul>
+          <li>Detected COVID-19 infection from chest X-ray images using CNN, ANN, and transfer-learning models.</li>
+          <li>Aimed to help healthcare professionals fast-track diagnosis through image-based analysis.</li>
+        </ul>
+      </div>
+      <div class="entry">
+        <div class="entry-head">
+          <div>
+            <div class="entry-title">Face Detection in Python</div>
+            <div class="entry-org">Summer Internship Project</div>
+          </div>
+          <div class="entry-date">01/2022 – 02/2022</div>
+        </div>
+        <ul>
+          <li>Built a real-time face detection application using OpenCV.</li>
+          <li>Detected and highlighted faces with bounding boxes in images and video, in real time.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">4. Course · ISRO / IIRS</div>
+    <div class="card">
+      <div class="entry">
+        <div class="entry-head">
+          <div>
+            <div class="entry-title">Basics of Remote Sensing, GIS & Global Navigation Satellite System</div>
+            <div class="entry-org">Indian Space Research Organisation, in collaboration with IIRS Dehradun</div>
+          </div>
+          <div class="entry-date">08/2020 – 11/2020</div>
+        </div>
+        <ul>
+          <li>Covered remote sensing and digital image analysis, GNSS, geographical information systems, and RS/GIS applications.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">References<span class="sub">Publications</span></div>
+    <div class="card">
+      <ul class="ref-list">
+        <li>
+          <div>
+            <span class="ref-title">An Implementation: Automated Testing of Object Oriented Modules Using ML Unit Tool</span>
+            <span class="ref-meta">Vasu Dev · 2025 · Applies a machine-learning tool to automate testing of object-oriented modules, highlighting core testing principles and challenges.</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <span class="ref-title">A Review: Automated Testing of Object Oriented Modules Using ML Unit Tool</span>
+            <span class="ref-meta">Vasu Dev · 2025 · Surveys limitations of traditional testing methods and proposes an ML Unit–based approach for scalable, flexible testing.</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <span class="ref-title">SWeAT: Bridging Reproducibility, Explainability, and Scalability in Software-Based Remote Attestation</span>
+            <span class="ref-meta">Presented at ICCS 2025, 6th International Conference on Innovations in Communication, Computing and Sciences, CGC Landran.</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">5. Technical Index<span class="sub">Skills</span></div>
+    <div class="card two-col">
+      <div>
+        <div class="skills-group">
+          <h4>Core CS Concepts</h4>
+          <div class="chips">
+            <span class="chip">Operating Systems</span>
+            <span class="chip">Computer Networks</span>
+            <span class="chip">Software Engineering</span>
+            <span class="chip">DBMS</span>
+            <span class="chip">Data Mining</span>
+            <span class="chip">Cryptography & Network Security</span>
+            <span class="chip">Data Structures & Algorithms</span>
+          </div>
+        </div>
+        <div class="skills-group">
+          <h4>Languages & Tools</h4>
+          <div class="chips">
+            <span class="chip">Python</span>
+            <span class="chip">C</span>
+            <span class="chip">SQL</span>
+            <span class="chip">HTML / CSS / JS</span>
+            <span class="chip">Microsoft Office</span>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="skills-group">
+          <h4>Teaching & Academic Craft</h4>
+          <div class="chips">
+            <span class="chip">Curriculum Development</span>
+            <span class="chip">Lesson Planning</span>
+            <span class="chip">Classroom Management</span>
+            <span class="chip">Educational Technology</span>
+            <span class="chip">Mentoring</span>
+            <span class="chip">Public Speaking</span>
+            <span class="chip">Research Skills</span>
+            <span class="chip">Time Management</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">6. Notable Marks<span class="sub">Achievements</span></div>
+    <div class="card">
+      <ul class="achieve-list">
+        <li><span class="dagger">✦</span> President, Youth for Politics Society, College</li>
+        <li><span class="dagger">✦</span> Ranked 1st in the Computer Department — University Topper</li>
+        <li><span class="dagger">✦</span> Presented a research paper at the conference held at GJU</li>
+      </ul>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <div class="name chalk-font">Vasu Dev</div>
+  <div class="mono">
+    <a href="mailto:vdsingla01@gmail.com">vdsingla01@gmail.com</a> &nbsp;·&nbsp; 7015554325 &nbsp;·&nbsp; Jhajjar, Haryana
+  </div>
+  <div class="foot-meta">END OF DOCUMENT — TYPESET IN CHALK & SERIF</div>
+</footer>
+
+<script>
+  const cards = document.querySelectorAll('.card');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.15 });
+  cards.forEach(c=>io.observe(c));
+</script>
+
+</body>
+</html>
